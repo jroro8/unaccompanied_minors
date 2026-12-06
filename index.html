@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>TOTALLY UNACCOMPANIED</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #111; color: #fcfcfc; font-family: "Press Start 2P", monospace; }
+  body { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px;
+    background: repeating-linear-gradient(45deg, #161616 0 12px, #1d1d1d 12px 24px); }
+  .tv { background: #2a2a2a; padding: 14px; border-radius: 18px; box-shadow: 0 0 0 4px #000, 0 10px 40px #000; }
+  canvas { display: block; width: min(92vw, 768px, calc((100vh - 200px) * 1.0667)); aspect-ratio: 256 / 240;
+    image-rendering: pixelated; image-rendering: crisp-edges; background: #000; border-radius: 6px; }
+  .pad { display: flex; justify-content: space-between; align-items: center; width: min(92vw, 520px); margin-top: 14px; user-select: none; -webkit-user-select: none; touch-action: none; }
+  .dpad { display: grid; grid-template-columns: repeat(3, 46px); grid-template-rows: repeat(3, 46px); gap: 2px; }
+  button { font: inherit; font-size: 10px; color: #fcfcfc; background: #3c3c3c; border: 0; border-bottom: 4px solid #000; border-radius: 6px; touch-action: none; }
+  button:active { transform: translateY(2px); border-bottom-width: 2px; }
+  .ab { display: flex; gap: 12px; align-items: center; }
+  .ab button { width: 58px; height: 58px; border-radius: 50%; background: #d82800; }
+  .start { height: 28px; padding: 0 12px; background: #7c7c7c; }
+  .hint { font-size: 8px; color: #7c7c7c; margin-top: 12px; text-align: center; line-height: 1.8; }
+  @media (hover: hover) and (pointer: fine) { .pad { display: none; } }
+</style>
+</head>
+<body>
+  <div class="tv"><canvas id="game" width="256" height="240"></canvas></div>
+  <div class="pad">
+    <div class="dpad">
+      <span></span><button data-k="U">▲</button><span></span>
+      <button data-k="L">◀</button><span></span><button data-k="R">▶</button>
+      <span></span><button data-k="D">▼</button><span></span>
+    </div>
+    <button class="start" data-k="OK">START</button>
+    <div class="ab"><button data-k="TL">Z</button><button data-k="TR">X</button></div>
+  </div>
+  <div class="hint">ARROWS MOVE · UP/DOWN SPEED · Z/X THROW · SPACE/ENTER START</div>
+  <script src="sprites.js"></script>
+  <script src="story.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
